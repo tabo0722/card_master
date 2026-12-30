@@ -3984,7 +3984,7 @@ let kbLock=0;function fitStage(){if((kbOpen()||Date.now()<kbLock)&&st.classList.
   // 表示範囲の下が画面の下端より手前で終わっているとき（画面との差＝gap）は、その分だけ下の安全領域（ホームバー）に重ならない。重ならない分は引かない（gap が安全領域以上なら引かない／画面いっぱいなら従来どおり引く）
   let pbE=pb;if(ios&&IH>IW&&shOk)pbE=Math.max(0,pb-(SH-IH))
   if(typeof BSAFE!=='undefined'&&BSAFE)pbE=0;   // 設定「画面下の余白を詰める」：下の安全領域（ホームバー）を避けず、画面の下端まで使う
-  const W=sa?IW:IW-pl-pr,H=sa?IH:IH-pt-pbE;
+  const W=sa?IW:IW-pl-pr,H=sa?(ios&&shOk?SH:IH):IH-pt-pbE;
   let rot=0;if(rm!=='off'&&W>H&&STG.h>STG.w&&(a===90||a===270))rot=(a===90?-90:90)*(rm==='flip'?-1:1);   // 端末が横向きのとき：端末の回転を打ち消す（パソコンなど、回転していない横長はそのまま左右に黒）
   const k=Math.min((rot?H:W)/STG.w,(rot?W:H)/STG.h);STG.k=k;STG.rot=rot;STG.cx=(sa?0:pl)+W/2;STG.cy=sa?H-STG.h*k/2:pt+H/2;
   st.style.left=STG.cx+'px';st.style.top=STG.cy+'px';st.style.setProperty('--k',k);st.style.setProperty('--r',rot+'deg');st.classList.add('rdy');
