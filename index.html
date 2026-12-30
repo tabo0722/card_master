@@ -2801,7 +2801,7 @@ function runFx(inf,done){const g=G,host=!GUEST&&NET&&!G.view;FXON=true;if(!GUEST
  const d=slot(D,inf.d,'out2');
  at(30,()=>{A.className='bts in';D.className='bts in';se('clash')});
  let t=650;const steps=[];inf.a.ad.forEach(z=>steps.push([a,z]));inf.d.ad.forEach(z=>steps.push([d,z]));
- steps.forEach(([s,z])=>{at(t,()=>{s.run+=z[1];se('tick');const ch=document.createElement('span');ch.className='chip2 '+(z[0]==='防御パワー'?'dp':z[0]==='戦P'?'bp':'ap');ch.textContent=(z[0]==='戦P'?'戦闘パワー':z[0])+'+'+z[1];if(z[2])ch.style.background=COL[z[2]];s.n.textContent='パワー'+s.run;s.cs.append(ch)});t+=440});
+ steps.forEach(([s,z])=>{at(t,()=>{s.run+=z[1];se('tick');const ch=document.createElement('span');ch.className='chip2 '+(z[0]==='防御パワー'?'dp':z[0]==='戦P'?'bp':'ap');ch.textContent='+'+z[1];if(z[2])ch.style.background=COL[z[2]];s.n.textContent='パワー'+s.run;s.cs.append(ch)});t+=440});
  t+=200;at(t,()=>{A.className='bts in lunge';se('swing')});at(t+170,()=>{F.className='fl';D.className='bts in hit';se('hit')});
  at(t+380,()=>{se(inf.kd||inf.ka?'break':'tick');const wk=inf.wd===undefined?inf.kd:inf.wd,wa=inf.wa===undefined?inf.ka:inf.wa,w=wk&&wa?'相打ち！':wk?'勝ち！':wa?'負け…':'決着つかず';T.textContent=inf.tag?w+'('+inf.tag+')':w;(inf.ex||[]).forEach(t=>{const e=document.createElement('div');e.style.cssText='font-size:15px;font-weight:700;line-height:1.5;margin-top:2px';e.textContent=H(NT(t));T.append(e)});
   A.className='bts in'+(inf.ka?' dead':(inf.kd?' win':''));D.className='bts in'+(inf.kd?' dead':(inf.ka?' win':''))});
