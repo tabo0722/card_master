@@ -202,7 +202,7 @@ main#mn .zone{background:none;border-color:transparent;box-shadow:none}
 .bts.hit{animation:shk .3s}.bts.dead{opacity:0;transform:scale(.5) rotate(9deg);filter:blur(3px)}.bts.gone{display:none}
 .bts.win .cd .card{box-shadow:0 0 18px 6px #ffd54a}
 .bts .cd{transform:scale(1.9);margin:56px 38px 44px}
-.bts .tl{font-weight:800;font-size:28px;color:#fff;text-shadow:0 2px 6px #000;min-height:36px;text-align:center}
+.bts .tl{font-weight:800;font-size:34px;color:#fff;text-shadow:0 2px 6px #000;min-height:36px;text-align:center}
 .chip2{display:inline-block;font-size:14px;border-radius:10px;padding:0 7px;margin-left:4px;vertical-align:middle;color:#1a1a1a}.chip2.ap{background:#ff8a65}.chip2.dp{background:#64b5f6}.chip2.bp{background:#ffd54a}
 #btt{margin-top:8px;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 8px #000;min-height:42px;text-align:center;padding:0 10px}
 #btf{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#btf.fl{animation:flh .38s}
@@ -2793,15 +2793,15 @@ function fxPlayer(m,done){if(!BTFX)se('hit');if(!BTFX||FXON)return done();if(fxB
 function runFx(inf,done){const g=G,host=!GUEST&&NET&&!G.view;FXON=true;if(!GUEST&&G)G.busy=1;if(host)netSend({t:'bt',i:fxPack(inf)});
  const B=$('bt'),A=$('bta'),D=$('btd'),T=$('btt'),F=$('btf'),tm=[];let fin=0;const at=(ms,f)=>tm.push(setTimeout(f,ms));
  const finish=()=>{if(fin)return;fin=1;tm.forEach(clearTimeout);B.hidden=true;B.onclick=null;FXON=false;if(!GUEST&&G===g)G.busy=0;done()};
- const slot=(el,x,cls)=>{el.className='bts '+(cls||'');el.innerHTML='';const w=document.createElement('div');w.className='cd';const co=inf.k==='p'?{noAD:1}:{pw:x.b};if(inf.k!=='p')(x.ad||[]).forEach(z=>{if(z[0]==='攻撃パワー')co.apx=z[1]-(x.c.ap||0);if(z[0]==='防御パワー')co.dpx=z[1]-(x.c.dp||0);if(z[0]==='戦P'&&z[2])co.kb={power:z[1],attr:z[2]}});w.append(cardEl(x.c,co));
-  const tl=document.createElement('div'),n=document.createElement('span'),cs=document.createElement('span');tl.className='tl';n.className='n';n.textContent=inf.k==='p'?'':'パワー'+x.b;cs.className='cs';tl.append(n,cs);el.append(w,tl);return{n,cs,run:x.b}};
+ const slot=(el,x,cls)=>{el.className='bts '+(cls||'');el.innerHTML='';const w=document.createElement('div');w.className='cd';const co=inf.k==='p'?{noAD:1}:{pw:x.b};if(inf.k!=='p')(x.ad||[]).forEach(z=>{if(z[0]==='攻撃パワー')co.apx=z[1]-(x.c.ap||0);if(z[0]==='防御パワー')co.dpx=z[1]-(x.c.dp||0);if(z[0]==='戦P'&&z[2])co.kb={power:z[1],attr:z[2]}});w.append(cardEl(x.c,co));w.querySelectorAll('small').forEach(e=>{e.innerHTML=e.innerHTML.replace(/(AP|DP)(\d+)/g,'<span style="font-size:.65em">$1</span><span style="font-size:1.25em;font-weight:800">$2</span>')});
+  const tl=document.createElement('div'),n=document.createElement('span'),cs=document.createElement('span');tl.className='tl';n.className='n';n.innerHTML=inf.k==='p'?'':'<small style="font-size:15px">パワー</small>'+x.b;cs.className='cs';tl.append(n,cs);el.append(w,tl);return{n,cs,run:x.b}};
  T.textContent='';F.className='';B.hidden=false;B.onclick=finish;
  const a=slot(A,inf.a,'out');
  if(inf.k==='p'){D.className='bts gone';D.innerHTML='';at(30,()=>{A.className='bts in'});at(700,()=>{T.textContent='プレイヤーへ攻撃！'});at(1100,()=>{A.className='bts in '+(inf.opp?'down':'up');se('swing')});at(1280,()=>{F.className='fl';se('hit')});at(1700,finish);return}
  const d=slot(D,inf.d,'out2');
  at(30,()=>{A.className='bts in';D.className='bts in';se('clash')});
  let t=650;const steps=[];inf.a.ad.forEach(z=>steps.push([a,z]));inf.d.ad.forEach(z=>steps.push([d,z]));
- steps.forEach(([s,z])=>{at(t,()=>{s.run+=z[1];se('tick');const ch=document.createElement('span');ch.className='chip2 '+(z[0]==='防御パワー'?'dp':z[0]==='戦P'?'bp':'ap');ch.textContent='+'+z[1];if(z[2])ch.style.background=COL[z[2]];s.n.textContent='パワー'+s.run;s.cs.append(ch)});t+=440});
+ steps.forEach(([s,z])=>{at(t,()=>{s.run+=z[1];se('tick');const ch=document.createElement('span');ch.className='chip2 '+(z[0]==='防御パワー'?'dp':z[0]==='戦P'?'bp':'ap');ch.textContent='+'+z[1];if(z[2])ch.style.background=COL[z[2]];s.n.innerHTML='<small style="font-size:15px">パワー</small>'+s.run;s.cs.append(ch)});t+=440});
  t+=200;at(t,()=>{A.className='bts in lunge';se('swing')});at(t+170,()=>{F.className='fl';D.className='bts in hit';se('hit')});
  at(t+380,()=>{se(inf.kd||inf.ka?'break':'tick');const wk=inf.wd===undefined?inf.kd:inf.wd,wa=inf.wa===undefined?inf.ka:inf.wa,w=wk&&wa?'相打ち！':wk?'勝ち！':wa?'負け…':'決着つかず';T.textContent=inf.tag?w+'('+inf.tag+')':w;(inf.ex||[]).forEach(t=>{const e=document.createElement('div');e.style.cssText='font-size:15px;font-weight:700;line-height:1.5;margin-top:2px';e.textContent=H(NT(t));T.append(e)});
   A.className='bts in'+(inf.ka?' dead':(inf.kd?' win':''));D.className='bts in'+(inf.kd?' dead':(inf.ka?' win':''))});
