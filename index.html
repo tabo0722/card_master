@@ -1519,7 +1519,7 @@ function fire(next){ptTap(1);const hd=!!(G.fp&&G.fp.hold);if(!hd&&(G.ph||G.m1)){
  if(f&&!f.done&&!f.hold){f.done=true;flash(f.c,f.who,next)}else next()}
 // デッキから1枚抜く（シャッフルはしない）。デッキの上が分かっている記録（G.kdk）は、抜いたカードの分だけ直して残す
 // サーチで手札に加えるカードを、デッキの上で表にして少し見せてから手札へ（自分・相手とも）。画面が無い／高速／観戦のときはそのまま進む
-function srchShow(i,c,next){try{if(typeof document==='undefined'||SIMMODE||SELFPLAY||!G||G.view||(typeof AI!=='undefined'&&AI&&AI.fast)||$('game').hidden||document.hidden||!c)return next();
+function srchShow(i,c,next){try{if(NET&&!GUEST&&c)netSend({t:'sr',i:1-i,c:sc(c)});if(typeof document==='undefined'||SIMMODE||SELFPLAY||!G||(G.view&&!GUEST)||(typeof AI!=='undefined'&&AI&&AI.fast)||$('game').hidden||document.hidden||!c)return next();
  const dk=$(i?'cdk':'pdk'),r=fxRc(dk);if(!r)return next();const top=fxLayer(),L=document.getElementById('drfxl');if(!L)return next();
  const w=STG.cw*1.7,h=w*1.5,cx=r.l+r.w/2,cy=r.t+r.h/2,e=cardEl(c,{noclick:true});
  const wr=document.createElement('div');wr.className='drfx srch';wr.style.cssText+=';width:'+w+'px;height:'+h+'px;left:'+Math.max(4,Math.min(STG.w-w-4,cx-w/2))+'px;top:'+Math.max(4,Math.min(STG.h-h-4-top,cy-h/2-top))+'px';e.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+STG.cw+'px;height:'+STG.cw*1.5+'px;transform:scale('+(w/STG.cw)+');transform-origin:0 0';wr.append(e);   /* カードは通常の大きさで作り、まるごと拡大する（大きさだけ変えると、カード名の帯が文字に対して低くなって上下が切れる） */
@@ -2343,7 +2343,7 @@ function uiEnd(){const go=()=>GUEST?netCmd({t:'end'}):endTurn();if(TAPC>=1&&G&&!
 const cf2=(msg,go)=>TAPC>=2?cfm(msg,go):go();
 $('end').onclick=uiEnd;const doSur=()=>{if(!G||G.over)return;cfm('降参しますか？（あなたの負けになります）',()=>{if(GUEST)netCmd({t:'sur'});else surrender(0)})},
  doRestart=()=>G&&!G.over?cfm('今のゲームをやめて、同じデッキで最初からやり直しますか？',()=>startJk()):startJk(),
- doQuit=()=>G&&!G.over?cfm(NET?'対戦をやめて、設定画面に戻りますか？（相手の対戦も終わります）':TWB?'今の対戦をやめて、カードアリーナに戻りますか？（降参になります）':'今のゲームをやめて、設定画面に戻りますか？',toSetup):toSetup();
+ doQuit=()=>G&&!G.over?cfm(NET?'対戦をやめて、フリー対戦の画面に戻りますか？（相手の対戦も終わります）':TWB?'今の対戦をやめて、カードアリーナに戻りますか？（降参になります）':'今のゲームをやめて、設定画面に戻りますか？',toSetup):toSetup();
 // 終了ボタン：フリーCPU戦では「やり直す」、それ以外では「降参」を表示する
 $('quit').onclick=()=>{if(!G)return;if((TWB||RBT)&&!NET&&!G.over)return doSur();const cpuFree=!NET&&!TWB&&!RBT&&HUM[0]&&!HUM[1],it=[];it.push(cpuFree?['対戦をやり直す',doRestart]:['降参',doSur,!!G.over]);if(!NET&&!TWB&&!RBT||G.over)it.push(['対戦終了',doQuit]);pop('どうしますか？',it,[['閉じる',()=>{},'top']],f=>f());$('pop').classList.add('oc')};$('grv').onclick=()=>GUEST?netCmd({t:'grave',fu:1}):grave(undefined,'up');
 const KEY='cm_decks_v1',MAXD=20,LIM1=new Set(['しのせんこく','サンディア','キュリオン','マルズ','サターナ','ジュピタム']);
@@ -2681,6 +2681,7 @@ const si=G&&G.p?G.p[0].field.indexOf(sel):-1;const oG=G;G=mkView(d.V);if(ASEL&&(
   (d.ms?popMulti(d.ti,items,d.ms[0],d.ms[1],d.ac.map((t,a)=>[t,()=>ans({t:'an',id:d.id,a})]),ks=>ans({t:'an',id:d.id,ks}),d.gp,d.im):pop(d.ti,items,d.ac.map((t,a)=>[t,()=>ans({t:'an',id:d.id,a})]),k=>ans({t:'an',id:d.id,k}),d.im));break}
  case 'atkc':{const m=G.p[0]&&G.p[0].field[d.mi];if(m&&canSel(0,m)){sel=m;render();sayP(atkMsg(m));SELLOG=$('log').textContent}break}   // ホストから：2枚目の選択を「やめる」→ 攻撃するモンスターを選んだまま、対象の選択に戻す
   case 'bt':if(BTFX&&!FXON)runFx(fxUnpack(d.i),()=>{});break;
+  case 'sr':if(G&&d.c)srchShow(d.i,dcd(d.c),()=>{});break;
   case 'gd':if(BTFX&&!FXON&&G)gdAnim(d.o,d.i,()=>{});break;
  case 'cip':if(!FXON&&G)(d.ks||[]).forEach(k=>gdAnim(d.o,k,()=>{},'出た時'));break;
  case 'rs':if(NET.lastG!==d.g){NET.lastG=d.g;se(d.r==='w'?'win':d.r==='l'?'lose':'draw');recAdd('net',d.r,d.y||'',d.f,d.n)}POPB=true;pop(d.ti,[],[['もう一度',()=>{netSend({t:'rm'});$('log').textContent='相手の「もう一度」を待っています…'}],['デッキを変える',netDeckChange],['終了',()=>toSetup()]],()=>{});break;
