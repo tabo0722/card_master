@@ -2893,7 +2893,7 @@ function bgmVol(){if(BGMG)BGMG.gain.value=document.hidden?0:([0,.12,.25,.45][BGM
 function bgmPlay(k){const a=actx();if(!a)return;if(a.state==='suspended')a.resume();if(k===BGMK&&BGMA){bgmVol();return}BGMK=k;if(BGMA){try{BGMA.stop()}catch(e){}BGMA=null}if(!k||!BGMF[k])return;
  const start=buf=>{if(BGMK!==k||!buf)return;if(!BGMG){BGMG=a.createGain();BGMG.connect(a.destination)}const s=a.createBufferSource();s.buffer=buf;s.loop=true;s.connect(BGMG);BGMA=s;bgmVol();s.start()};
  if(BGMB[k])start(BGMB[k]);else fetch(BGMF[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(buf=>{BGMB[k]=buf;start(buf)}).catch(()=>{})}
-function bgmFor(id){bgmPlay(id==='game'?'battle':id==='builder'?'deck':'home')}
+function bgmFor(id){bgmPlay(id==='game'?'battle':id==='builder'?'deck':'home')}setInterval(()=>{if(BGMK&&AC&&AC.state==='suspended')AC.resume();if(BGMK&&!BGMA)bgmPlay(BGMK)},1000);
 function se(k){SELOG.push(k);if(SELOG.length>60)SELOG.shift();if(!SEV)return;const now=Date.now();if(SELT[k]&&now-SELT[k]<70)return;SELT[k]=now;if(SEF[k]&&typeof Audio!=='undefined'){try{const a=new Audio(SEF[k]);a.volume=SEG[SEV];a.play().catch(()=>{})}catch(e){}return}const a=actx();if(!a||!SES[k])return;try{if(a.state==='suspended')a.resume();SES[k](SEG[SEV])}catch(e){}}
 if(typeof document.addEventListener==='function'){document.addEventListener('visibilitychange',()=>bgmVol());document.addEventListener('pointerdown',()=>{if(actx()&&AC.state==='suspended')AC.resume();if(BGMK&&!BGMA)bgmPlay(BGMK);bgmVol()});document.addEventListener('click',e=>{const t=e.target;if(t&&t.closest&&t.closest('button,.card'))se('tap')})}
 // ===== 戦績 =====
