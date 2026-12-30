@@ -951,7 +951,7 @@ const jrKey=()=>GUEST?NET:G;   // 移動の演出の「同じ対戦か」の判�
 // ゲストに見える形で記録する（ゲストから見えないカードは 0。持ち主はゲストの席に入れ替える）
 function jrNet(t,o,z,c,m){try{if(!NET||!NET.run||GUEST||o<0||o>1)return;
  let vis=true;if(z==='hand')vis=o===1||mz(1)||G.sun!==undefined;else if(z==='sh')vis=!!mz(1);else if(z==='deck')vis=false;else if(z==='field'&&m)vis=o===1||!!m.up||(m.sn||[]).includes(1)||!!ang(1);
- const e={t:t==='in'?'i':'o',o:1-o,z,k:jkOf(c),c:vis?sc(c):0,q:JR.sq};if(z==='field'&&m)e.m=jidOf(m);
+ const e={t:t==='in'?'i':'o',o:1-o,z,k:jkOf(c),c:vis?sc(c):0,q:JR.sq};if(z==='sh'&&t==='out'&&typeof FXBRK!=='undefined'&&FXBRK.has(c))e.b=1;if(z==='field'&&m)e.m=jidOf(m);
  if(JR.net.length>=60)JR.net.splice(0,30);JR.net.push(e)}catch(x){}}
 function jrOn(){try{return !!G&&!G.view&&!GUEST&&!SIMMODE&&!(JR.mute>0)&&(JR.test||(!SELFPLAY&&typeof document!=='undefined'))}catch(e){return false}}
 function jrAdd(t,p,z,c,m){try{if(c===undefined||c===null||!jrOn())return;const o=G.p.indexOf(p);if(o<0)return;if(JR.g!==G){JR.ev.length=0;JR.pend.length=0;JR.net.length=0;JR.g=G}if(JR.ev.length>=JR.cap)JR.ev.splice(0,JR.cap>>1);JR.ev.push({t,c,o,z,m,sq:++JR.sq});jrNet(t,o,z,c,m)}catch(e){}}
@@ -1341,7 +1341,7 @@ function jrPlan(all,pv,cur,env){
   if(ev.z==='deck'||ev.z==='disc')a=pv.L[ev.o][ev.z];
   else if(ev.z==='field'){if(fa.has(ev.m))a=fa.get(ev.m);else{a=claim(da(ev.o,'field').dep,x=>x.m===ev.m);fa.set(ev.m,a)}}
   else a=claim(da(ev.o,ev.z).dep,x=>x.c===ev.c);
-  ev.a=a;if(ev.z==='sh'&&a&&env.brk(a,ev.c,ev.o))brk=1});
+  ev.a=a;if(ev.z==='sh'&&a&&env.brk(a,ev.c,ev.o,ev))brk=1});
  const {mv,lost}=jrMoves(all),jobs=[],done=[],W=env.W,sl=new Map(),cnt=(cs,c)=>cs.reduce((n,x)=>n+(x===c?1:0),0);
  const hid=(en,o)=>(!en.r&&o===1)?{lv:()=>({l:W()/2-31,t:-70,w:62,h:90})}:{};   // 相手の側が画面にないときは、画面の上から出入りさせる
  const toA=(en,z,o)=>{const a=Object.assign({z,o,r:en.r,sy:en.sy,e:en.e,fd:en.fd,fk:z==='field'?en.k:undefined,hk:z==='hand'?en.k:undefined},hid(en,o));return a.r||a.lv?a:null};
@@ -1395,7 +1395,7 @@ function drawWatchJ(){try{
  const all=JR.pend.splice(0).concat(evs);if(!all.length){shSlide();return}
  const now=performance.now();
  const env={now,W:()=>STG.w,handEnd:fxHandEnd,
-  brk:(a,c,o)=>{if(!FXBRK.has(c))return false;FXBRK.delete(c);try{if(fxBreakShow(a)){FXBT.set(c,now);fxGhost(Object.assign({},a,{o}),c);return true}}catch(e){}return false}};
+  brk:(a,c,o,ev)=>{if(!FXBRK.has(c)&&!(ev&&ev.b))return false;FXBRK.delete(c);try{if(fxBreakShow(a)){FXBT.set(c,now);fxGhost(Object.assign({},a,{o}),c);return true}}catch(e){}return false}};
  const {jobs,brk}=jrPlan(all,pv,cur,env),SHO=shSlide();   // 割れた場所の空き（ghost）が入ってから測る
  jobs.forEach(j=>{if(j.b&&j.b.z==='sh'&&SHO[j.b.o])j.late=(j.late|0)+SHO[j.b.o]});   // シールドが増えるとき：先に間を空けてから飛ばす
  if(brk)se('sbk');
@@ -2691,7 +2691,7 @@ function netJr(V){const jm=NET.jm||(NET.jm=new Map()),seen=new Set();
  G.p.forEach(p=>p.field.forEach((m,i,a)=>{if(!m.j)return;const old=jm.get(m.j);if(old&&old!==m){Object.keys(old).forEach(k=>delete old[k]);Object.assign(old,m);a[i]=old}else if(!old)jm.set(m.j,m);seen.add(m.j)}));
  NET.jrOk=Array.isArray(V.jr);
  if(NET.jrOk){const cc=new Map(),get=e=>{if(!e.c)return PH;const s=JSON.stringify(e.c);if(!cc.has(s))cc.set(s,dcd(e.c));return cc.get(s)};
-  const ev=V.jr.map(e=>{let m;if(e.m){m=jm.get(e.m);if(!m){m={j:e.m,c:PH,up:false,tap:false};jm.set(e.m,m)}}return{t:e.t==='i'?'in':'out',c:get(e),o:e.o,z:e.z,m,k:e.k,sq:e.q}});
+  const ev=V.jr.map(e=>{let m;if(e.m){m=jm.get(e.m);if(!m){m={j:e.m,c:PH,up:false,tap:false};jm.set(e.m,m)}}return{t:e.t==='i'?'in':'out',c:get(e),o:e.o,z:e.z,m,k:e.k,sq:e.q,b:e.b}});
   if(JR.g!==NET){JR.ev.length=0;JR.pend.length=0;JR.g=NET}
   ev.forEach(x=>JR.ev.push(x));if(JR.ev.length>JR.cap)JR.ev.splice(0,JR.ev.length-JR.cap)}
  jm.forEach((m,j)=>{if(!seen.has(j))jm.delete(j)})}
