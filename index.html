@@ -2970,8 +2970,8 @@ const TTL=[['rk','ルーキー','最初から獲得'],['r1','ブロンズラン�
  ['ev','エボルバー','進化モンスターを3体以上出して勝つ'],['el','エレメンタラー','5属性以上のモンスターを出して勝つ'],['fi','ファイター','モンスターをバトルで5体以上倒して勝つ'],['df','ディフェンダー','5回以上守るをして勝つ'],
  ['sp','スピードスター','3ターン以内に勝つ'],['pf','パーフェクト','シールドを減らさずに勝つ'],['sv','サバイバー','タイムアップで勝つ'],['sh','サンシャイン','サンディアの効果で勝つ'],['jd','ジャッジメント','しのせんこくの効果で勝つ'],
  ['sm','サマナー','モンスターを200回出す'],['sl','スレイヤー','モンスターをバトルで100体倒す'],['gu','ガーディアン','まもるを100回する'],['wz','ウィザード','魔法を200回使う'],['ml','ミリオネア','累計で15000ポイント獲得する'],
- ['pm','パックマニア','パックを100回買う'],['tr','トレーダー','交換を10回する'],['hu','カードハンター','カードを100種集める'],['co','カードコレクター','カードを全'+ALLC.length+'種集める'],['ul','アルティメット','他の称号をすべて獲得する']];
-const TTH={rk:[95,70],r1:[24,45],r2:[210,8],r3:[45,85],r4:[190,70],cm:[270,70],w10:[205,80],w20:[160,65],w50:[25,85],w100:[350,75],ch:[15,85],wa:[0,70],mg:[285,65],rv:[200,75],ev:[130,60],el:[175,65],fi:[8,80],df:[225,65],sp:[58,85],pf:[310,65],sv:[100,55],sh:[35,95],jd:[250,60],sm:[330,70],sl:[355,70],gu:[215,70],wz:[262,70],ml:[48,90],pm:[20,70],tr:[165,60],hu:[118,60],co:[290,55]};
+ ['pm','パックマニア','パックを100回買う'],['gc','グッズコレクター','スリーブとプレイマットをすべて集める'],['tr','トレーダー','交換を10回する'],['hu','カードハンター','カードを100種集める'],['co','カードコレクター','カードを全'+ALLC.length+'種集める'],['ul','アルティメット','他の称号をすべて獲得する']];
+const TTH={rk:[95,70],r1:[24,45],r2:[210,8],r3:[45,85],r4:[190,70],cm:[270,70],w10:[205,80],w20:[160,65],w50:[25,85],w100:[350,75],ch:[15,85],wa:[0,70],mg:[285,65],rv:[200,75],ev:[130,60],el:[175,65],fi:[8,80],df:[225,65],sp:[58,85],pf:[310,65],sv:[100,55],sh:[35,95],jd:[250,60],sm:[330,70],sl:[355,70],gu:[215,70],wz:[262,70],ml:[48,90],pm:[20,70],gc:[300,70],tr:[165,60],hu:[118,60],co:[290,55]};
 const TTRK={ul:'background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 48%,rgba(0,0,0,.25) 75%),linear-gradient(135deg,#e0113f,#8f0026 60%,#5c0018);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px rgba(60,0,18,.7),0 0 10px rgba(224,17,63,.85)',rk:'background:linear-gradient(135deg,#c6f08f,#6fb83a);color:#16280a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)',r1:'background:linear-gradient(135deg,#d99058,#9c5a26);color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)',r2:'background:linear-gradient(135deg,#f1f3f6,#a9b1bb);color:#1a1a1a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)',r3:'background:linear-gradient(135deg,#ffe58a,#d4a017);color:#1a1a1a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)',r4:'background:linear-gradient(115deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.2) 35%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 65%),linear-gradient(135deg,#bdeaff,#6fbfe0);color:#0b3a52;box-shadow:inset 0 0 0 1px rgba(0,60,90,.35),0 0 8px rgba(140,220,255,.75)'};
 TTRK.cm='background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,.4) 48%,rgba(0,0,0,.3) 78%),linear-gradient(90deg,#e6004c,#f07800,#d9b800,#00a651,#0090d9,#6a1fd0);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 0 8px rgba(255,255,255,.5)';   // カードマスターは虹色
 function ttSt(k){if(TTRK[k])return TTRK[k];const h=TTH[k]||[45,85],a=h[0],b=h[1];return 'background:linear-gradient(135deg,hsl('+a+','+b+'%,76%),hsl('+a+','+b+'%,50%));color:'+(k==='r1'?'#fff':'#1a1a1a')}   // 称号ごとの色（ランク称号はランクの色、ほかは称号ごとに別の色）
@@ -2985,7 +2985,7 @@ function twTiAll(t,cnt){let n=0,tot=0;for(let r=0;r<5;r++)for(let i=0;i<TWD.opp[
 function twTiState(t){const k=[],a=(c,x)=>{if(c)k.push(x)},s=t.ts,w=t.cnt.w|0,kn=twTiKinds(t);
  [1,2,3,4].forEach(r=>a(t.rank>=r||t.fc[r-1],'r'+r));a(t.master||t.fc[4],'cm');
  [[10,'w10'],[20,'w20'],[50,'w50'],[100,'w100']].forEach(([n,x])=>a(w>=n,x));a(twTiAll(t),'ch');
- a(s.sm>=200,'sm');a(s.bk>=100,'sl');a(s.gd>=100,'gu');a(s.sp>=200,'wz');a(s.tp>=15000,'ml');a(s.pk>=100,'pm');a(s.tx>=10,'tr');a(kn>=100,'hu');a(kn>=ALLC.length,'co');return k}
+ a(s.sm>=200,'sm');a(s.bk>=100,'sl');a(s.gd>=100,'gu');a(s.sp>=200,'wz');a(s.tp>=15000,'ml');a(s.pk>=100,'pm');a(t.gd&&t.gd.sl.length>=GDSL.length&&t.gd.pm.length>=GDPM.length,'gc');a(s.tx>=10,'tr');a(kn>=100,'hu');a(kn>=ALLC.length,'co');return k}
 // 読み込み時：保存データの整形と、いまの状態から満たしている称号を（通知なしで）付ける
 function twTiInit(t,o){const s=o.ts||{},n=k=>Math.max(0,s[k]|0);
  t.ts={sm:n('sm'),sp:n('sp'),bk:n('bk'),gd:n('gd'),pk:n('pk'),tx:n('tx'),tp:o.ts?n('tp'):t.pt};
@@ -3005,7 +3005,7 @@ let TTDEFER=false;function twTiToast(ks){ks.forEach(k=>TTQ.push(k));if(!TTB&&!TT
 function twTiNext(){clearTimeout(TTT);const k=TTQ.shift();let e=$('tit');if(!k){TTB=false;if(e)e.hidden=true;return}TTB=true;if(!e){e=document.createElement('div');e.id='tit';document.getElementById('stage').appendChild(e)}
  const t=TTL[TTK[k]];e.innerHTML='<div class="tt1">'+esc(H('称号を獲得しました！'))+'</div><div class="tt2">'+esc(H(t[1]))+'</div><div class="tt3">'+esc(H(t[2]))+'</div>';e.hidden=false;e.onclick=twTiNext;TTT=setTimeout(twTiNext,3200)}
 // 条件の進み具合（累計のものだけ）
-function twTiProg(k,t){const s=t.ts,w=t.cnt.w|0,kn=twTiKinds(t),m={w10:[w,10,'勝'],w20:[w,20,'勝'],w50:[w,50,'勝'],w100:[w,100,'勝'],sm:[s.sm,200,'回'],sl:[s.bk,100,'体'],gu:[s.gd,100,'回'],wz:[s.sp,200,'回'],ml:[s.tp,15000,'P'],pm:[s.pk,100,'回'],tr:[s.tx,10,'回'],hu:[kn,100,'種'],co:[kn,ALLC.length,'種']}[k];
+function twTiProg(k,t){const s=t.ts,w=t.cnt.w|0,kn=twTiKinds(t),m={w10:[w,10,'勝'],w20:[w,20,'勝'],w50:[w,50,'勝'],w100:[w,100,'勝'],sm:[s.sm,200,'回'],sl:[s.bk,100,'体'],gu:[s.gd,100,'回'],wz:[s.sp,200,'回'],ml:[s.tp,15000,'P'],pm:[s.pk,100,'回'],gc:[(t.gd?t.gd.sl.length+t.gd.pm.length:0),GDSL.length+GDPM.length,'個'],tr:[s.tx,10,'回'],hu:[kn,100,'種'],co:[kn,ALLC.length,'種']}[k];
  if(m)return 'いま '+Math.min(m[0],m[1])+' / '+m[1]+m[2];if(k==='ul'){return 'いま '+(Object.keys(t.ti).filter(x=>x!=='ul').length)+' / '+(TTL.length-1)+'個'}if(k==='ch'){const a=twTiAll(t,1);return 'いま '+a[0]+' / '+a[1]+'人'}return ''}
 // 称号の画面（ターミナル→称号）：いまの称号・選んだ称号の条件と「この称号にする」・一覧
 function twTiScr(){TTSEL=TW.tc;twTiDraw();show('twti')}
@@ -3553,6 +3553,8 @@ function twHist(){const B=$('twhib');B.replaceChildren();const c=TW.cnt,kinds=Ob
  +'<div class="twk"><span>累計ポイント</span><b>'+(TW.ts.tp|0)+' P</b></div>'
  +'<div class="twk"><span>カード</span><b>'+kinds+'/'+ALLC.length+'種　'+tot+'枚</b></div>'
  +'<div class="twk"><span>集めた称号</span><b>'+ti+'/'+TTL.length+'個</b></div>'
+ +'<div class="twk"><span>集めたスリーブ</span><b>'+((TW.gd&&TW.gd.sl.length)||0)+'/'+GDSL.length+'個</b></div>'
+ +'<div class="twk"><span>集めたプレイマット</span><b>'+((TW.gd&&TW.gd.pm.length)||0)+'/'+GDPM.length+'個</b></div>'
  +'<div class="twk"><span>倒したプレイヤー</span><b>'+twTiAll(TW,1)[0]+'/'+twTiAll(TW,1)[1]+'人</b></div>'
  +'<div class="twk"><span>トーナメント優勝</span><b>'+TW.tr.w.reduce((a,b)=>a+b,0)+'回</b></div>'
  +'<div class="twk"><span>開けたパック</span><b>'+(TW.ts.pk|0)+'個</b></div>'
