@@ -1111,7 +1111,7 @@ function startJk(late){if(SELFPLAY||SIMMODE){const f=pickF();late&&late(f);retur
  /* k=0〜4：シールド1枚ずつ、k=5〜9：手札1枚ずつ（どちらも自分と相手を同時）。次の1枚は前のカードの着地・表返しを待たず300ms後 */
  let k=0;const step=()=>{if(G!==g){dz(false);return}
   if(k<10){const z=k<5?'sh':'hand',n=k%5;G.p.forEach((p,i)=>{const c=dl[i][z==='sh'?'S':'H'][n];if(c===undefined)return;const j=p.deck.lastIndexOf(c);if(j>=0)p.deck.splice(j,1);p[z].push(c)});k++;render();netSnap(true);bot();setTimeout(step,200)}
-  else fxGate(()=>{NET.dealing=0;dz(false);if(G!==g)return;render();bot();jkAfter(g,g.pre);bot();setTimeout(bot,60)})};
+  else fxGate(()=>{if(NET)NET.dealing=0;dz(false);if(G!==g)return;render();bot();jkAfter(g,g.pre);bot();setTimeout(bot,60)})};
  setTimeout(step,233)}
 // 対戦中のトースト：相手の場と自分の場の境目（#czn の下端と #pzn の上端の真ん中）に出す。対戦画面でないとき・測れないときは、これまでどおり上の方に出す
 function midY(){try{const g=$('game'),a=$('czn'),b=$('pzn');if(!g||g.hidden||!a||!b||!a.offsetHeight||!b.offsetHeight)return null;return(a.getBoundingClientRect().bottom+b.getBoundingClientRect().top)/2}catch(x){return null}}   // 相手の場と自分の場の境目の高さ（舞台の中の座標）
