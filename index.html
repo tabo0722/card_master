@@ -1742,7 +1742,7 @@ function playSpell(i,c,cb){cb=actCk({k:'spell',hi:G.p[i].hand.indexOf(c)},i,cb);
  G.ab=(HUM[i]&&c.name!=='ふしぎなつぼ')?()=>{G.ph=null;G.hs=null;{const x=p.disc.indexOf(c);if(x>=0)p.disc.splice(x,1)}if(!keep)p.hand.splice(idx,0,c);G.spl=(G.spl|0)-1;G.fp=null;if(!pnt)G.notes=null;undoLog(sn)}:null;
  const fin=()=>{if(!pnt&&G.notes===G.neg)G.notes=null;if(c.kind==='フィールド'){p.fld&&p.disc.push(p.fld);p.fld=c}else if(keep){rv(i,c)}else if(G.eqd===c)G.eqd=null;else if(!p.disc.includes(c))p.disc.push(c);if(G.hs&&G.hs.c===c)G.hs=null;cb&&cb()},
   run=()=>{if(c.kind!=='フィールド'&&c.kind!=='装備'&&!keep&&!p.disc.includes(c)){p.disc.push(c);try{render()}catch(e){}}SP[c.name](i,()=>{G.ab=null;G.ph=null;G.m1=null;const f=G.fp;G.fp=null;flush(()=>{if(f&&!f.done){f.done=true;flash(c,f.who,fin)}else fin()})})};
- if(PK.has(c.name))run();else fire(run)}
+ if(PK.has(c.name)&&!spViews(i,c.name))run();else fire(run)}
 const STSYN={ぜったいれいど:3,フラッシュ:2,トラップ:2,ひかりのけっかい:2,しにがみのかま:2,どくガス:2,たつまき:1,コントローラー:1};
 const stScore=c=>{let v=(c.type==='spell'?!!SP[c.name]:!!c.st)?10:0;if(v&&CPUL>=2)v+=STSYN[c.name]||0;return v-(c.power||0)/10},
  shAuto=cs=>CPUL===0?cs[grnd()*cs.length|0]:cs.slice().sort((a,b)=>stScore(b)-stScore(a))[0],
