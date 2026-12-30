@@ -55,7 +55,7 @@ main{flex:1;overflow-y:auto;padding:4px 10px;display:flex;flex-direction:column;
 .sline .row.kk{position:relative}.sline .row.kk::after{content:'';position:absolute;inset:-5px -4px;border:2px solid rgba(255,238,160,.95);border-radius:14px;background:linear-gradient(100deg,rgba(255,224,110,.08) 30%,rgba(255,255,225,.7) 50%,rgba(255,224,110,.08) 70%) 0 0/250% 100%;box-shadow:0 0 12px 3px rgba(255,214,80,.85),inset 0 0 10px rgba(255,236,150,.75);animation:kkS 2.2s linear infinite,kkG 1.2s ease-in-out infinite alternate;pointer-events:none;z-index:8}
 @keyframes kkS{0%{background-position:150% 0}100%{background-position:-50% 0}}@keyframes kkG{from{opacity:.65}to{opacity:1}}
 .card .aur{position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:inherit}
-.card .aur.inv{background:linear-gradient(115deg,rgba(255,0,80,.45),rgba(255,180,0,.45),rgba(255,255,120,.5),rgba(0,220,255,.45),rgba(160,0,255,.45));background-size:220% 220%;animation:kira 2.3s linear infinite;box-shadow:inset 0 0 8px 2px rgba(255,255,255,.7)}   /* 重くならないよう、動かすのは透明度だけ */
+.card .aur.inv{background:linear-gradient(115deg,#ff0050,#ff8c00,#ffe600,#00dc78,#00b4ff,#a000ff,#ff0050);background-size:250% 250%;opacity:.35;animation:kira 1.6s linear infinite;box-shadow:inset 0 0 10px 3px rgba(255,255,255,.85)}   /* 重くならないよう、動かすのは透明度だけ */
 .card .aur.ber{background:radial-gradient(ellipse at 50% 115%,rgba(255,90,20,.65),transparent 62%);box-shadow:inset 0 0 10px 3px rgba(255,40,20,.9);animation:aurB .7s ease-in-out infinite alternate}
 @keyframes aurB{from{opacity:.5}to{opacity:1}}
 .shield{box-sizing:border-box;width:42px;height:58px;flex:0 1 42px;min-width:0;border:0;border-radius:6px;padding:0;background:radial-gradient(circle at 22% 13%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 5%,rgba(255,255,255,0) 17%),linear-gradient(158deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.26) 30%,rgba(255,255,255,0) 31%),linear-gradient(205deg,rgba(255,255,255,0) 58%,rgba(255,255,255,.4) 86%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(70,200,255,.66),rgba(20,140,236,.58));box-shadow:0 0 9px rgba(40,170,255,.7),inset 0 0 12px rgba(195,242,255,.55),inset 0 -9px 12px rgba(0,105,215,.38);color:#fff;display:grid;place-items:center;font-size:11px}.shield.rv{font-size:8px;line-height:1.1;padding:1px;color:#fff;font-weight:700;text-shadow:0 1px 2px #04346e,0 0 3px #04346e;text-align:center;overflow:hidden;cursor:pointer}.shield.rv span{display:block;max-width:100%;word-break:break-all}.sline .row:has(.shield:not(.pl)){flex-wrap:nowrap;gap:4px}
@@ -1970,7 +1970,7 @@ function attack2(i,m,tg,done){fixMir();const me=G.p[i],op=G.p[1-i];m.tap=true;if
     const after=()=>{aft.forEach(f=>f());if(dd)defeat(1-i,d,ow(d,1-i),false,true);if(ad)defeat(i,m,ow(m,i),false,true);
      if(dd&&m.c.kerb)m.kw=true;
      if(m.c.name==='サンダードラゴン'&&dd)G.pend.push(cb=>breakAny(i,cb));if(d.c.name==='サンダードラゴン'&&ad)G.pend.push(cb=>breakAny(1-i,cb))};
-    return flush(()=>fxBattle({a:inf.a,d:inf.d,kd,ka,wd:k0,wa:a0,ex,tag},()=>{after();flush(()=>done(pre+d.c.name+'とバトル：'+(k0&&a0?(tag?'相打ち！':'相打ち'):k0?'勝ち！':a0?'負け…':'決着つかず')+(tag?'('+tag+')':'')+(ex.length?'（'+ex.join('、')+'）':'')+(G.msgs.length?'／'+G.msgs.splice(0).join('、'):'')))}))};if(d.c.ender)return enderAsk(1-i,d,m,i,go,done,pre);return go()}
+    return flush(()=>fxBattle({a:inf.a,d:inf.d,kd,ka,wd:k0,wa:a0,ex,tag,ia:G.p[i].inv?1:0,id:G.p[1-i].inv?1:0},()=>{after();flush(()=>done(pre+d.c.name+'とバトル：'+(k0&&a0?(tag?'相打ち！':'相打ち'):k0?'勝ち！':a0?'負け…':'決着つかず')+(tag?'('+tag+')':'')+(ex.length?'（'+ex.join('、')+'）':'')+(G.msgs.length?'／'+G.msgs.splice(0).join('、'):'')))}))};if(d.c.ender)return enderAsk(1-i,d,m,i,go,done,pre);return go()}
   const n=(m.c.dbl||eq(m,'dbl')>0)?Math.min(2,op.sh.length):1,ss=[];let X=G.sidx,Y=G.sidx2;G.sidx=null;G.sidx2=null;
    const fin2=()=>{const bm=pre+'シールドを'+(ss.length>1?'2枚':'')+'ブレイク';if(m.c.name==='フレイムドラゴン'){op.disc.push(...ss);return done(bm+'→手札に入れず捨て場へ')}stN(1-i,ss,r=>done(bm+(r.length?'→'+r.join('、'):'')))};
    {const ix=[],okk=k=>typeof k==='number'&&k>=0&&k<op.sh.length&&!ix.includes(k);ix.push(okk(X)?X:grnd()*op.sh.length|0);if(n>1&&op.sh.length>1){if(okk(Y))ix.push(Y);else{const r=op.sh.map((_,k)=>k).filter(k=>!ix.includes(k));ix.push(r[grnd()*r.length|0])}}ix.map(k=>op.sh[k]).forEach(c=>{op.sh.splice(op.sh.indexOf(c),1);ss.push(fxBrk(c))});fin2()}}}
@@ -2775,8 +2775,8 @@ function bpart(c,o,m,atk,opc){const base=Math.max(0,c.power+fb(c,o)+dyn(c,o)+(m?
  if(m&&m.kbc)ad.push(['戦P',m.kbc.power,m.kbc.attr]);
  if(c.name==='ジークフリート'&&opc&&isDr(opc))ad.push(['戦P',5]);
  return{c,b:base,ad}}
-function fxPack(x){const p=q=>q&&{c:sc(q.c),b:q.b,ad:q.ad};return{k:x.k,opp:x.k==='p'?(x.opp?0:1):0,a:p(x.a),d:p(x.d),kd:x.kd?1:0,ka:x.ka?1:0,wd:x.wd===undefined?undefined:(x.wd?1:0),wa:x.wa===undefined?undefined:(x.wa?1:0),ex:(x.ex||[]).slice(0,5).map(t=>String(t).slice(0,40)),tag:x.tag?String(x.tag).slice(0,10):''}}
-function fxUnpack(x){const p=q=>q&&{c:dcd(q.c),b:q.b,ad:q.ad};return{k:x.k,opp:!!x.opp,a:p(x.a),d:p(x.d),kd:!!x.kd,ka:!!x.ka,wd:x.wd===undefined?undefined:!!x.wd,wa:x.wa===undefined?undefined:!!x.wa,ex:x.ex||[],tag:x.tag||''}}
+function fxPack(x){const p=q=>q&&{c:sc(q.c),b:q.b,ad:q.ad};return{k:x.k,opp:x.k==='p'?(x.opp?0:1):0,a:p(x.a),d:p(x.d),kd:x.kd?1:0,ka:x.ka?1:0,wd:x.wd===undefined?undefined:(x.wd?1:0),wa:x.wa===undefined?undefined:(x.wa?1:0),ia:x.ia?1:0,id:x.id?1:0,ex:(x.ex||[]).slice(0,5).map(t=>String(t).slice(0,40)),tag:x.tag?String(x.tag).slice(0,10):''}}
+function fxUnpack(x){const p=q=>q&&{c:dcd(q.c),b:q.b,ad:q.ad};return{k:x.k,opp:!!x.opp,a:p(x.a),d:p(x.d),kd:!!x.kd,ka:!!x.ka,wd:x.wd===undefined?undefined:!!x.wd,wa:x.wa===undefined?undefined:!!x.wa,ex:x.ex||[],tag:x.tag||'',ia:!!x.ia,id:!!x.id}}
 function gdAnim(o,idx,done,lb){let el=null;try{const r=$(o===0?'pf':'cf');el=r&&r.children&&r.children[idx]}catch(e){}
  if(!el||!el.classList){return done()}
  se('shield');el.classList.add('gdfx');const t=document.createElement('div');t.className='gdtg'+(lb?' ciptg':'');t.textContent=H(lb||'まもる！');el.appendChild(t);
@@ -2793,12 +2793,12 @@ function fxPlayer(m,done){if(!BTFX)se('hit');if(!BTFX||FXON)return done();if(fxB
 function runFx(inf,done){const g=G,host=!GUEST&&NET&&!G.view;FXON=true;if(!GUEST&&G)G.busy=1;if(host)netSend({t:'bt',i:fxPack(inf)});
  const B=$('bt'),A=$('bta'),D=$('btd'),T=$('btt'),F=$('btf'),tm=[];let fin=0;const at=(ms,f)=>tm.push(setTimeout(f,ms));
  const finish=()=>{if(fin)return;fin=1;tm.forEach(clearTimeout);B.hidden=true;B.onclick=null;FXON=false;if(!GUEST&&G===g)G.busy=0;done()};
- const slot=(el,x,cls)=>{el.className='bts '+(cls||'');el.innerHTML='';const w=document.createElement('div');w.className='cd';const co=inf.k==='p'?{noAD:1}:{pw:x.b};if(inf.k!=='p')(x.ad||[]).forEach(z=>{if(z[0]==='攻撃パワー')co.apx=z[1]-(x.c.ap||0);if(z[0]==='防御パワー')co.dpx=z[1]-(x.c.dp||0);if(z[0]==='戦P'&&z[2])co.kb={power:z[1],attr:z[2]}});w.append(cardEl(x.c,co));if(inf.tag&&inf.tag.includes('無敵'))w.firstChild.insertAdjacentHTML('beforeend','<i class="aur inv"></i>');
+ const slot=(el,x,cls,inv)=>{el.className='bts '+(cls||'');el.innerHTML='';const w=document.createElement('div');w.className='cd';const co=inf.k==='p'?{noAD:1}:{pw:x.b};if(inf.k!=='p')(x.ad||[]).forEach(z=>{if(z[0]==='攻撃パワー')co.apx=z[1]-(x.c.ap||0);if(z[0]==='防御パワー')co.dpx=z[1]-(x.c.dp||0);if(z[0]==='戦P'&&z[2])co.kb={power:z[1],attr:z[2]}});w.append(cardEl(x.c,co));if(inv)w.firstChild.insertAdjacentHTML('beforeend','<i class="aur inv"></i>');
   const tl=document.createElement('div'),n=document.createElement('span'),cs=document.createElement('span');tl.className='tl';n.className='n';n.innerHTML=inf.k==='p'?'':'<small style="font-size:15px">パワー</small>'+x.b;cs.className='cs';tl.append(n,cs);el.append(w,tl);return{n,cs,run:x.b}};
  T.textContent='';F.className='';B.hidden=false;B.onclick=finish;
- const a=slot(A,inf.a,'out');
+ const a=slot(A,inf.a,'out',inf.ia);
  if(inf.k==='p'){D.className='bts gone';D.innerHTML='';at(30,()=>{A.className='bts in'});at(700,()=>{T.textContent='プレイヤーへ攻撃！'});at(1100,()=>{A.className='bts in '+(inf.opp?'down':'up');se('swing')});at(1280,()=>{F.className='fl';se('hit')});at(1700,finish);return}
- const d=slot(D,inf.d,'out2');
+ const d=slot(D,inf.d,'out2',inf.id);
  at(30,()=>{A.className='bts in';D.className='bts in';se('clash')});
  let t=650;const steps=[];inf.a.ad.forEach(z=>steps.push([a,z]));inf.d.ad.forEach(z=>steps.push([d,z]));
  steps.forEach(([s,z])=>{at(t,()=>{s.run+=z[1];se('tick');const ch=document.createElement('span');ch.className='chip2 '+(z[0]==='防御パワー'?'dp':z[0]==='戦P'?'bp':'ap');ch.textContent='+'+z[1];s.n.innerHTML='<small style="font-size:15px">パワー</small>'+s.run;s.cs.append(ch)});t+=440});
