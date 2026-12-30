@@ -3998,6 +3998,7 @@ let kbLock=0;function fitStage(){if((kbOpen()||Date.now()<kbLock)&&st.classList.
  Element.prototype.getBoundingClientRect=function(){const r=o.call(this);if(this===st||!st.contains(this))return r;const k=STG.k||1,t=-STG.rot*Math.PI/180,c=Math.cos(t),n=Math.sin(t),P=(x,y)=>{const dx=x-STG.cx,dy=y-STG.cy;return[(dx*c-dy*n)/k+STG.w/2,(dx*n+dy*c)/k+STG.h/2]},p=[P(r.left,r.top),P(r.right,r.top),P(r.left,r.bottom),P(r.right,r.bottom)],xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys);return new DOMRect(x0,y0,Math.max(...xs)-x0,Math.max(...ys)-y0)}})();
 
 // PWA：サービスワーカーを登録（https で開いたときだけ。単一ファイルで開いている・sw.js が置かれていないときは何も起きない）
+try{if(/^https?:$/.test(location.protocol)){const pl=['bg-home','bg-blue','bg-rank','bg-shop','bg-term','main-bg-1','main-bg-2','main-bg-3','main-bg-4','main-bg-5','main-bg-6','main-bg-7'].map(n=>'assets/img/'+n+'.webp');const go=()=>pl.forEach(u=>{const i=new Image();i.src=u});if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2000});else setTimeout(go,500)}}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 </script><script>
 (function(){const t=document.createElement('div');t.id='bdtip';t.hidden=true;document.getElementById('stage').appendChild(t);let cur=null;
