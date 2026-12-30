@@ -3024,7 +3024,7 @@ function twShowDeck(title,names){DKVRE=()=>twShowDeck(title,names);$('dkva').rep
 let TWNM='',TWLOOK=0;
 function twApplyLook(k){TWLOOK=Math.min(7,Math.max(0,k|0));const r=(typeof document!=='undefined'&&document.documentElement)?document.documentElement.style:null;if(r)r.setProperty('--twface','var(--hero'+TWLOOK+'face)');r&&r.setProperty('--twfull','var(--hero'+TWLOOK+'full)');try{localStorage.setItem('cm_hero',String(TWLOOK))}catch(e){}if(typeof TW!=='undefined'&&TW){TW.av=TWLOOK}}
 function twLookDraw(){const box=$('twfaces');box.replaceChildren();for(let k=0;k<8;k++){const b=document.createElement('button');b.type='button';b.className='twface'+(k===TWLOOK?' on':'');b.style.backgroundImage='var(--hero'+k+'face)';b.style.backgroundPosition='center';b.style.backgroundSize='cover';b.style.backgroundRepeat='no-repeat';b.setAttribute('aria-label','見た目'+(k+1));b.onclick=()=>{twApplyLook(k);twLookDraw()};box.append(b)}const f=$('twlookfull');if(f)f.style.backgroundImage='var(--hero'+TWLOOK+'full)'}
-function twIntro(){twApplyLook(TW?TW.av:(+(typeof localStorage!=='undefined'&&localStorage.getItem('cm_hero'))||0));$('twinm').value=TWNM;$('twinr').textContent='';twLookDraw();show('twin')}
+function twIntro(){const hv=typeof localStorage!=='undefined'?localStorage.getItem('cm_hero'):null;twApplyLook(hv!==null&&hv!==''?+hv:(TW?TW.av:0));$('twinm').value=TWNM;$('twinr').textContent='';twLookDraw();show('twin')}
 function twExPages(){return TWEXP||[   // 台本：空行ごとに次のメッセージ（画面のどこを押しても進む）
  'カードアリーナへようこそ。<br>私はコンシェルジュのアリナです。<br>ここはカードゲーム「カードマスター」で最強を目指すプレイヤーが集まる施設です。',
  'ランクマッチに挑戦して勝利すると、ポイントが手に入ります。<br>集めたポイントでカードを購入し、自分のデッキを強化していきましょう。',
