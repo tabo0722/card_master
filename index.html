@@ -55,7 +55,7 @@ main{flex:1;overflow-y:auto;padding:4px 10px;display:flex;flex-direction:column;
 .sline .row.kk{position:relative}.sline .row.kk::after{content:'';position:absolute;inset:-5px -4px;border:2px solid rgba(255,238,160,.95);border-radius:14px;background:linear-gradient(100deg,rgba(255,224,110,.08) 30%,rgba(255,255,225,.7) 50%,rgba(255,224,110,.08) 70%) 0 0/250% 100%;box-shadow:0 0 12px 3px rgba(255,214,80,.85),inset 0 0 10px rgba(255,236,150,.75);animation:kkS 2.2s linear infinite,kkG 1.2s ease-in-out infinite alternate;pointer-events:none;z-index:8}
 @keyframes kkS{0%{background-position:150% 0}100%{background-position:-50% 0}}@keyframes kkG{from{opacity:.65}to{opacity:1}}
 .card .aur{position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:inherit}
-.card .aur.inv{background:linear-gradient(115deg,#ff0050,#ff8c00,#ffe600,#00dc78,#00b4ff,#a000ff,#ff0050);background-size:250% 250%;opacity:.35;animation:kira 1.6s linear infinite;box-shadow:inset 0 0 10px 3px rgba(255,255,255,.85)}   /* 重くならないよう、動かすのは透明度だけ */
+.card .aur.inv{background:linear-gradient(115deg,#ff0050,#ff7a00 16%,#ffd400 30%,#00dc78 48%,#00b4ff 68%,#a000ff 86%,#ff0050);background-size:250% 250%;opacity:.3;animation:kira 1.6s linear infinite;box-shadow:inset 0 0 10px 3px rgba(255,255,255,.85)}   /* 重くならないよう、動かすのは透明度だけ */
 .card .aur.ber{background:radial-gradient(ellipse at 50% 115%,rgba(255,90,20,.65),transparent 62%);box-shadow:inset 0 0 10px 3px rgba(255,40,20,.9);animation:aurB .7s ease-in-out infinite alternate}
 @keyframes aurB{from{opacity:.5}to{opacity:1}}
 .shield{box-sizing:border-box;width:42px;height:58px;flex:0 1 42px;min-width:0;border:0;border-radius:6px;padding:0;background:radial-gradient(circle at 22% 13%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 5%,rgba(255,255,255,0) 17%),linear-gradient(158deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.26) 30%,rgba(255,255,255,0) 31%),linear-gradient(205deg,rgba(255,255,255,0) 58%,rgba(255,255,255,.4) 86%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(70,200,255,.66),rgba(20,140,236,.58));box-shadow:0 0 9px rgba(40,170,255,.7),inset 0 0 12px rgba(195,242,255,.55),inset 0 -9px 12px rgba(0,105,215,.38);color:#fff;display:grid;place-items:center;font-size:11px}.shield.rv{font-size:8px;line-height:1.1;padding:1px;color:#fff;font-weight:700;text-shadow:0 1px 2px #04346e,0 0 3px #04346e;text-align:center;overflow:hidden;cursor:pointer}.shield.rv span{display:block;max-width:100%;word-break:break-all}.sline .row:has(.shield:not(.pl)){flex-wrap:nowrap;gap:4px}
@@ -1735,7 +1735,7 @@ function spellNT(i,c){if(!c||c.type!=='spell')return false;if(!SP[c.name])return
  if(SPRAY[c.name])return !p.field.some(m=>m.up&&m.c.attr!==SPRAY[c.name]);if(c.name in N)return !N[c.name]();if(c.kind==='装備')return !T1(x=>x.o===i&&!(c.name==='メガトンハンマー'&&(x.m.c.dbl||eq(x.m,'dbl')>0)));return false}
 function stC(i,k){if(!G||G.view)return;const s=G.st||(G.st=[{},{}]);s[i][k]=(s[i][k]|0)+1}
 function stA(i,a){if(!G||G.view||!a)return;const s=G.st||(G.st=[{},{}]);(s[i].at||(s[i].at={}))[a]=1}   // 出したモンスターの属性（称号用）
-const VWS=new Set(['ワープホール','まどうしょ','マナクリスタル','メンテナンス','マジックドレイン']);
+const VWS=new Set(['ワープホール','まどうしょ','マナクリスタル','メンテナンス','マジックドレイン']);Object.keys(SP).filter(n=>/まほうじん$/.test(n)).forEach(n=>VWS.add(n));
 const spViews=(i,n)=>VWS.has(n);
 function playSpell(i,c,cb){cb=actCk({k:'spell',hi:G.p[i].hand.indexOf(c)},i,cb);stC(i,'spl');G.neg=[];const sn=snapLog(),pnt=G.notes;if(!pnt)G.notes=G.neg;const p=G.p[i],keep=c.name==='きんかぶくろ',idx=p.hand.indexOf(c);if(!keep)p.hand.splice(idx,1);G.spl=(G.spl|0)+1;G.fp={c,who:i?'CPU':'あなた',done:false};G.hs=(!keep&&idx>=0&&!SIMMODE&&!SELFPLAY)?{g:G,c,o:i,idx}:null;
  G.ph=(i===0&&HUM[0]&&!keep&&!SIMMODE&&!SELFPLAY&&PK.has(c.name)&&!spViews(i,c.name))?{g:G,c,idx}:null;   // 対象を選んでいる間は、手札の元の位置に選択中の見た目のカードを残す（表示だけ。確定の fire で消える）
@@ -2010,7 +2010,7 @@ function st(o,s,cb,force){se('shield');G.ab=null;const p=G.p[o],g0=G;
    G.ab=(HUM[o]&&PK.has(s.name))?()=>{G.ab=null;G.fp=null;G.ph=null;G.hs=null;{const x=p.disc.indexOf(s);if(x>=0)p.disc.splice(x,1)}p.hand.splice(Math.min(hk,p.hand.length),0,s);cb(false)}:null;
    const fin=()=>{if(s.kind==='フィールド'){p.fld&&p.disc.push(p.fld);p.fld=s}else if(s.name==='きんかぶくろ'){p.hand.push(s);rv(o,s)}else if(G.eqd===s)G.eqd=null;else if(!p.disc.includes(s))p.disc.push(s);if(G.hs&&G.hs.c===s)G.hs=null;cb(true)},
     run2=()=>{if(s.kind!=='フィールド'&&s.kind!=='装備'&&s.name!=='きんかぶくろ'&&!p.disc.includes(s)){p.disc.push(s);try{render()}catch(e){}}SP[s.name](o,()=>{G.ab=null;G.ph=null;const f=G.fp;G.fp=null;flush(()=>{if(f&&!f.done){f.done=true;flash(s,f.who,fin)}else fin()})})};
-   fire(run2)}
+   if(PK.has(s.name)&&!spViews(o,s.name))run2();else fire(run2)}
   else{makeRoom(o,no,()=>{const m={c:s,up:true,tap:false};p.field.push(m);cip(o,m,()=>cb(true))})}};
  if(!HUM[o]){const sv=CPUL;CPUL=LV[o];const r=cpuST(o,s);CPUL=sv;return r?go():no()}
  if(force)return go();
@@ -2789,11 +2789,11 @@ function fxGuard(o,idx,done){if(!BTFX||FXON||SIMMODE||SELFPLAY||!G||G.view||GUES
  if(fxBusy()){const g0=G;return setTimeout(()=>{if(G===g0)fxGuard(o,idx,done)},50)}const g=G;G.busy=1;if(NET)netSend({t:'gd',o:1-o,i:idx});
  gdAnim(o,idx,()=>{if(G!==g)return;G.busy=0;done()})}
 function fxBattle(inf,done){if(!BTFX&&inf){se('hit');if(inf.kd||inf.ka)setTimeout(()=>se('break'),150)}if(!BTFX||FXON||!inf)return done();if(fxBusy()){const g0=G;return setTimeout(()=>{if(G===g0)fxBattle(inf,done)},50)}inf.k='b';runFx(inf,done)}
-function fxPlayer(m,done){if(!BTFX)se('hit');if(!BTFX||FXON)return done();if(fxBusy()){const g0=G;return setTimeout(()=>{if(G===g0)fxPlayer(m,done)},50)}runFx({k:'p',opp:!G.p[0].field.includes(m),a:{c:m.c,b:cur(m.c,G.p[0].field.includes(m)?0:1,m),ad:[]}},done)}
+function fxPlayer(m,done){if(!BTFX)se('hit');if(!BTFX||FXON)return done();if(fxBusy()){const g0=G;return setTimeout(()=>{if(G===g0)fxPlayer(m,done)},50)}runFx({k:'p',opp:!G.p[0].field.includes(m),ia:G.p[G.p[0].field.includes(m)?0:1].inv?1:0,a:{c:m.c,b:cur(m.c,G.p[0].field.includes(m)?0:1,m),ad:[]}},done)}
 function runFx(inf,done){const g=G,host=!GUEST&&NET&&!G.view;FXON=true;if(!GUEST&&G)G.busy=1;if(host)netSend({t:'bt',i:fxPack(inf)});
  const B=$('bt'),A=$('bta'),D=$('btd'),T=$('btt'),F=$('btf'),tm=[];let fin=0;const at=(ms,f)=>tm.push(setTimeout(f,ms));
  const finish=()=>{if(fin)return;fin=1;tm.forEach(clearTimeout);B.hidden=true;B.onclick=null;FXON=false;if(!GUEST&&G===g)G.busy=0;done()};
- const slot=(el,x,cls,inv)=>{el.className='bts '+(cls||'');el.innerHTML='';const w=document.createElement('div');w.className='cd';const co=inf.k==='p'?{noAD:1}:{pw:x.b};if(inf.k!=='p')(x.ad||[]).forEach(z=>{if(z[0]==='攻撃パワー')co.apx=z[1]-(x.c.ap||0);if(z[0]==='防御パワー')co.dpx=z[1]-(x.c.dp||0);if(z[0]==='戦P'&&z[2])co.kb={power:z[1],attr:z[2]}});w.append(cardEl(x.c,co));if(inv)w.firstChild.insertAdjacentHTML('beforeend','<i class="aur inv"></i>');
+ const slot=(el,x,cls,inv)=>{el.className='bts '+(cls||'');el.innerHTML='';const w=document.createElement('div');w.className='cd';const co=inf.k==='p'?{noAD:1}:{pw:x.b};if(inf.k!=='p')(x.ad||[]).forEach(z=>{if(z[0]==='攻撃パワー')co.apx=z[1]-(x.c.ap||0);if(z[0]==='防御パワー')co.dpx=z[1]-(x.c.dp||0);if(z[0]==='戦P'&&z[2])co.kb={power:z[1],attr:z[2]}});w.append(cardEl(x.c,co));if(inv&&w.firstChild&&w.firstChild.insertAdjacentHTML)w.firstChild.insertAdjacentHTML('beforeend','<i class="aur inv"></i>');
   const tl=document.createElement('div'),n=document.createElement('span'),cs=document.createElement('span');tl.className='tl';n.className='n';n.innerHTML=inf.k==='p'?'':'<small style="font-size:15px">パワー</small>'+x.b;cs.className='cs';tl.append(n,cs);el.append(w,tl);return{n,cs,run:x.b}};
  T.textContent='';F.className='';B.hidden=false;B.onclick=finish;
  const a=slot(A,inf.a,'out',inf.ia);
