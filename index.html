@@ -13,7 +13,7 @@
 /*bg:blue*/:root{--bgb:url(assets/img/bg-blue.webp)}
 *{box-sizing:inherit}html,body{margin:0;height:100%;height:100lvh;background:#000;overflow:hidden}
 html,body{overscroll-behavior:none}@supports(-webkit-touch-callout:none){*{overscroll-behavior:none}}
-*{touch-action:auto}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:auto;-webkit-text-size-adjust:100%}
+*{touch-action:pan-x pan-y}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:auto;-webkit-text-size-adjust:100%}
 input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}*:not(input):not(textarea):not(select){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{background:#000;color:var(--ink)}#fit{position:fixed;inset:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);visibility:hidden;pointer-events:none}
 /* 画面は決まった大きさ（STG）の「舞台」。端末に合わせて拡大縮小し、余りは真っ黒 */
@@ -714,7 +714,7 @@ body.hira #bacts button{font-size:13px;padding-left:6px;padding-right:6px}
 <div class="fixbtm"><button class="big" id="go">対戦開始</button></div></div>
 <div id="game" hidden>
 <div id="hud"><div class="hc" id="hme"><div class="hn"><span id="pz">あなた</span></div><div class="hs"><span id="pi"></span></div><div class="bds" id="pbd"></div></div><div class="hc" id="hop"><div class="hn"><span id="cz">CPU</span></div><div class="hs"><span id="ci"></span></div><div class="bds" id="cbd"></div></div></div>
-<div id="log" hidden></div><div id="abar" class="acts off"><button id="end">ターンエンド</button><button class="sub" id="lgb">履歴</button><button class="sub" id="cfg">設定</button><button class="sub" id="grv" hidden disabled>はかば</button><button class="sub" id="quit">終了</button><span id="aprompt" aria-live="polite"></span><div id="abar2"></div></div>
+<div id="log" hidden></div><div id="abar" class="acts off"><span id="aprompt" aria-live="polite"></span><button id="end">ターンエンド</button><button class="sub" id="lgb">履歴</button><button class="sub" id="cfg">設定</button><button class="sub" id="grv" hidden disabled>はかば</button><button class="sub" id="quit">終了</button><div id="abar2"></div></div>
 <main id="mn">
 <div class="zone" id="chz"><div class="row" id="ch" style="height:60px;flex-wrap:nowrap;overflow:hidden"></div></div>
 <div class="zone" id="czn"><div class="sline"><div class="pile" id="cdp"></div><div class="row" id="cs"></div><div class="pile" id="cdk"></div></div><div class="row" id="cf"></div></div>
