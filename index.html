@@ -2498,7 +2498,7 @@ function dispDlg(){pop('表示',[[(DISP==='kanji'?'● ':'')+'漢字','kanji'],[
 $('cfg').onclick=openCfg;loadCfg();applyDisp();(document.querySelectorAll?[...document.querySelectorAll('input[name=cpul]')]:[]).forEach(r=>{r.checked=(+r.value===CPUL)});
 // ===== 通信対戦（部屋を共有して対戦。ホストがゲームを進め、ゲストは画面と操作だけを担当） =====
 let HUM=[true,false],REMOTE=[false,false],NET=null,GUEST=false,NETID=0;const PEND={};
-function twCpuName(){const b=TWB;if(!b||NET)return null;const r=b.zk?b.rk:(b.tour&&TW.tn?TW.tn.k:TW.rank),o=TWD.opp[r]&&TWD.opp[r][b.idx];return o?o[1]:null}
+function twCpuName(){if(TWAR)return 'アリナ';const b=TWB;if(!b||NET)return null;const r=b.zk?b.rk:(b.tour&&TW.tn?TW.tn.k:TW.rank),o=TWD.opp[r]&&TWD.opp[r][b.idx];return o?o[1]:null}
 const NT=t=>NET?String(t).replace(/CPU/g,'相手'):(TWB&&twCpuName()?String(t).replace(/CPU/g,twCpuName()):t);
 // ---- 対戦前のVS画面：顔アイコン（名前の頭文字の丸）と名前。デッキ名はカードアリーナのときだけ。数秒で自動で進む（タップですぐ進める）
 let VST=null;
@@ -2507,6 +2507,7 @@ const oppFaceN=(r,i)=>{let n=i;for(let k=0;k<r;k++)n+=[10,10,10,10,20][k];return
 const oppFaceStyle=(r,i)=>{const n=oppFaceN(r,i);return n<0?'':';background-image:var(--opp'+n+'face);background-size:cover;background-position:center;color:transparent'};
 function vsInfo(){const you={name:'あなた',av:'あ',col:'#2f6fb0',deck:'',me:1};
  if(NET)return{you,opp:{name:'相手',av:'相',col:'#8a5ab0',deck:''}};
+ if(TWAR){you.deck=TWB?TWB.deck||'':'';you.title=twTiName(TW);you.tk=TW.tc||'rk';if(TW&&TW.nm){you.name=TW.nm;you.av=TW.nm.slice(0,1)}return{you,tower:1,opp:{name:'アリナ',av:'ア',face:-1,col:'#7a5cc2',deck:'コンシェルジュの切り札',title:'',tk:'r4'}}}
  if(TWB){const b=TWB,r=b.zk?b.rk:(b.tour&&TW.tn?TW.tn.k:TW.rank),o=TWD.opp[r]&&TWD.opp[r][b.idx];you.deck=b.deck||'';you.title=twTiName(TW);you.tk=TW.tc||'rk';if(TW&&TW.nm){you.name=TW.nm;you.av=TW.nm.slice(0,1)}
   return{you,tower:1,opp:{name:o?o[1]:'CPU',av:o?String(o[1]).slice(0,1):'C',face:o?oppFaceN(r,b.idx):-1,col:AVC[r]||'#7a8794',deck:o?o[2]:'',title:RTT[r]||'',tk:['rk','r1','r2','r3','r4'][r]}}}
  return{you,opp:{name:'CPU',av:'C',cpu:1,col:'#15284e',deck:''}}}
