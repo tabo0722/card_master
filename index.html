@@ -3511,7 +3511,7 @@ function twPlList(){const r=TWPR,L=TWD.opp[r];$('twplh').textContent='';
    +'<div style="font-size:10px;opacity:.9;white-space:nowrap">'+[rc.g,'戦',rc.w,'勝',rc.l,'敗'].map((v,k)=>k%2?v:'<span class="n2">'+v+'</span>').join('')+'</div>'
    +'<div style="font-size:11px;opacity:.85">'+(sn?escH(o[2]):'？？？')+'</div></div></div>';
   row.onclick=()=>{if(sn)twPlDetail(r,i)};B.append(row)});
- if(r===4&&TW.master){const a=(TW.tp&&TW.tp.arina)||{n:0,w:0},row=document.createElement('div');row.className='zone plc';row.style.cursor='pointer';
+ if(r===4&&(TW.master||(TW.tp&&TW.tp.arina&&TW.tp.arina.n>0))){const a=(TW.tp&&TW.tp.arina)||{n:0,w:0},row=document.createElement('div');row.className='zone plc';row.style.cursor='pointer';
   row.innerHTML='<div class="twop"><div class="twav hasface" style="background:#7b1fa2;background-image:var(--arinaface)"></div><div class="tx"><b>アリナ</b><div style="font-size:10px;opacity:.9">'+a.n+'戦 '+a.w+'勝</div><div style="font-size:11px;opacity:.85">コンシェルジュの切り札</div></div></div>';
   row.onclick=()=>twArinaAsk();B.append(row)}
  show('twpl')}
@@ -3535,8 +3535,10 @@ function twPlDetail(r,i){const o=TWD.opp[r][i],rc=twRec(r,i),x=rc.o,fo=twFought(
 // 図鑑対戦（プラチナ初優勝のあと）：CPUの強さを選べる／ポイントなし／ランクマッチの勝数・連勝・交換掲示板・トーナメント解禁には関係しない／履歴と相手別戦績には記録する
 let TWZK=null,TWAR=0;
 const TWARDK=['イナズナマズ','イナズナマズ','スラッシャ','スラッシャ','スケルトン','スパークル','スパークル','ジークフリート','ニンジャ','ケルバーン','サムライ','トール','ライオーガ','ベルゼブブ','ライトドラゴン','バリア','ファイアボール','たつまき','パワーオーブ','メガトンハンマー'];
-function twArinaAsk(){const ds=DECKS.filter(d=>twDeckOK(d));if(!ds.length)return pop('使えるデッキがありません',[],[['閉じる',()=>{}]],()=>{});
- if(ds.length===1)return twArinaGo(ds[0]);pop('使うデッキを選ぶ',ds.map(d=>[d.name,{d}]),[['戻る',()=>{},'top']],w=>setTimeout(()=>twArinaGo(w.d),0))}
+function twArinaAsk(){const box=$('twdl');box.replaceChildren();
+ const dl=DECKS.filter(d=>twDeckOK(d));if(!dl.length){const e=document.createElement('div');e.style.cssText='font-size:13px;margin:8px 0';e.textContent=H('使えるデッキがありません。カード画面でデッキを作ってください。');box.append(e);show('twdk');return}
+ dl.forEach(d=>{const z=dkRowEl(d);z.onclick=()=>twArinaGo(d);lpAttach(z,()=>twShowDeck(d.name,d.cards));box.append(z)});
+ show('twdk');sFade(box)}
 function twArinaGo(dk){ORDER='jk';TWAR=1;TWB={idx:0,rk:4,deck:dk.name,cpul:CPUL,done:false,zk:1};
  DK=[dk.cards.map(cardOf),TWARDK.map(cardOf)];SHOWCPU=false;MYDN=dk.name;netOff();HUM=[true,false];REMOTE=[false,false];GUEST=false;CPUL=3;show('game');vsGo(()=>startJk(()=>{TWZK={r:4,i:0,lv:3,d:dk.id}}))}
 function twZkAsk(r,i){const ds=DECKS.filter(d=>twDeckOK(d));if(!ds.length){$('twpdm').textContent=H('使えるデッキがありません');return}
@@ -3547,7 +3549,7 @@ function twZkRecord(res,f,rk){if(TWAR){if(!TW.tp)TW.tp={};const a=TW.tp.arina=TW
  if(res==='d')return;const c=TW.cnt;c.n++;if(res==='w')c.w++;else if(res==='d')c.d++;else c.l++;
  const o=twOr(twKey(rk,f.idx));o.n++;if(res==='w')o.w++;else if(res==='d')o.d++;else o.l++;if(f.first){o.fn++;if(res==='w')o.fw++}else{o.bn++;if(res==='w')o.bw++}o.tt+=f.turns|0;
  twSave()}
-function twZkShow(res,f,rk){if(TWAR){TWAR=0;const msg=res==='w'?'……参りました。やはり、あなたがカードマスターですね。':res==='l'?'ふふ、まだまだですね。またいつでもどうぞ。':'引き分けですね。またいつでもどうぞ。';return pop(H(msg),[],[['もう一度戦う',()=>{twCleanup();twArinaAsk()}],['ホームへ',()=>{twCleanup();twHome()}]],()=>{})}pop(H({w:'勝ち！',l:'負け…',d:'引き分け',s:'降参'}[res]+'　vs '+TWD.opp[rk][f.idx][1]),[],[['もう一度戦う',()=>{twCleanup();const z=TWZK,dk=z&&DECKS.find(x=>x.id===z.d);if(dk&&twDeckOK(dk))twZkGo(z.r,z.i,z.lv,dk);else twHome()}],['ホームへ',()=>{twCleanup();twHome()}]],()=>{})}
+function twZkShow(res,f,rk){if(TWAR){TWAR=0;const msg=res==='w'?'……参りました。<br>やはり、あなたがカードマスターですね。':res==='l'?'ふふ、まだまだですね。<br>またいつでもどうぞ。':'引き分けですね。<br>またいつでもどうぞ。';TWEXP=[msg];TWEXE=()=>{TWEXP=null;TWEXE=null;twCleanup();twHome()};return twExScr()}pop(H({w:'勝ち！',l:'負け…',d:'引き分け',s:'降参'}[res]+'　vs '+TWD.opp[rk][f.idx][1]),[],[['もう一度戦う',()=>{twCleanup();const z=TWZK,dk=z&&DECKS.find(x=>x.id===z.d);if(dk&&twDeckOK(dk))twZkGo(z.r,z.i,z.lv,dk);else twHome()}],['ホームへ',()=>{twCleanup();twHome()}]],()=>{})}
 // 対戦履歴（直近50試合。CPU同士の試合は入らない）
 function twHist(){const B=$('twhib');B.replaceChildren();const c=TW.cnt,kinds=Object.keys(TW.col).length,tot=Object.values(TW.col).reduce((a,b)=>a+b,0),ti=Object.keys(TW.ti||{}).length;
  const z=document.createElement('div');z.className='zone';
