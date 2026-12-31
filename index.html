@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta property="og:title" content="カードマスター"><meta property="og:description" content="息子と遊ぶために作った自作カードゲーム。ブラウザで遊べます。"><meta property="og:image" content="https://tabo0722.github.io/card_master/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <title>カードマスター</title>
 <meta name="application-name" content="カードマスター"><meta name="apple-mobile-web-app-title" content="カードマスター">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2750,7 +2750,7 @@ async function netLeave(){if(!NET)return;const n=NET;NET=null;try{localStorage.r
 const netOff=netLeave;
 let MYD=null;
 function myDeckNow(f){if(f||!MYD)MYD=myDeck();return MYD}
-function fillN(){const a=$('src0'),b=$('nsrc');if(!b)return;b.innerHTML=a.innerHTML||'';b.value=a.value}
+function fillN(){const a=$('src0'),b=$('nsrc');if(!b)return;if(!a.options.length)fillSrc();b.innerHTML='<option value="r">ランダム</option>'+DECKS.filter(validDeck).map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');b.value=a.value||'r'}
 function refreshD(){const ready=NET&&NET.mineReady,rd=($('src0').value||'r')==='r'&&!ready;$('ndr').hidden=!rd;$('nsrc').disabled=!!ready;if(!$('ndk').hidden){const d=myDeckNow();$('ndk').innerHTML=d?'<div class="dsb"></div>':'デッキを作れません。設定画面で、デッキを選び直してください。';if(d)$('ndk').append(deckGrid(d));dsBars()}}
 let DKVRE=null;
 function deckGrid(cs,own,fill){const g=document.createElement('div'),left=own?Object.assign({},own):null;g.className='twcg dkg';cs.slice().sort(dsCmp).forEach(c=>{const e=cardEl(c);if(left){if((left[c.name]|0)>0)left[c.name]--;else e.classList.add('nohave')}g.append(e)});if(fill)for(let i=cs.length;i<20;i++){const e=document.createElement('div');e.className='card bslot';g.append(e)}return g}   // デッキを見る表示：カードを1行5枚。対戦中と同じ顔・同じカードも1枚ずつ・並び順は dsCmp（No.／★／P）
